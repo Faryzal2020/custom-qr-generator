@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Custom QR Code Generator</title>
+    <!-- Modern typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="background-shape shape-1"></div>
+    <div class="background-shape shape-2"></div>
+    
+    <main class="container">
+        <header class="header">
+            <h1>QR <span class="highlight">Studio</span></h1>
+            <p>Generate beautiful, customizable QR codes instantly.</p>
+        </header>
+
+        <div class="app-layout">
+            <!-- Left Side: Controls -->
+            <aside class="controls glass-panel">
+                <div class="control-group text-input-group">
+                    <label for="text-input">Content string</label>
+                    <textarea id="text-input" placeholder="Enter text or URL here..."></textarea>
+                </div>
+
+                <div class="control-grid">
+                    <div class="control-group">
+                        <label for="ecc">Error Correction</label>
+                        <select id="ecc">
+                            <option value="LOW">Low (7%)</option>
+                            <option value="MEDIUM" selected>Medium (15%)</option>
+                            <option value="QUARTILE">Quartile (25%)</option>
+                            <option value="HIGH">High (30%)</option>
+                        </select>
+                    </div>
+
+                    <div class="control-group">
+                        <label for="format">Output Format</label>
+                        <select id="format">
+                            <option value="vector">Vector (SVG)</option>
+                            <option value="bitmap">Bitmap (PNG)</option>
+                        </select>
+                    </div>
+
+                    <div class="control-group">
+                        <label for="border">Border (modules)</label>
+                        <input type="number" id="border" value="4" min="0" max="100">
+                    </div>
+
+                    <div class="control-group">
+                        <label for="scale">Scale (px/module)</label>
+                        <input type="number" id="scale" value="8" min="1" max="50">
+                    </div>
+
+                    <div class="control-group">
+                        <label for="version-min">Min Version</label>
+                        <input type="number" id="version-min" value="1" min="1" max="40">
+                    </div>
+
+                    <div class="control-group">
+                        <label for="version-max">Max Version</label>
+                        <input type="number" id="version-max" value="40" min="1" max="40">
+                    </div>
+
+                    <div class="control-group">
+                        <label for="mask">Mask Pattern</label>
+                        <select id="mask">
+                            <option value="-1">Auto</option>
+                            <option value="0">0</option>
+                            <option value="1">1</option>
+                            <option value="2">2</option>
+                            <option value="3">3</option>
+                            <option value="4">4</option>
+                            <option value="5">5</option>
+                            <option value="6">6</option>
+                            <option value="7">7</option>
+                        </select>
+                    </div>
+
+                    <div class="control-group checkbox-group">
+                        <label for="boost-ecc" class="checkbox-label">
+                            <input type="checkbox" id="boost-ecc" checked>
+                            <span class="custom-checkbox"></span>
+                            Boost ECC
+                        </label>
+                    </div>
+                </div>
+
+                <div class="color-controls">
+                    <h3>Colors</h3>
+                    <div class="control-grid">
+                        <div class="control-group color-group">
+                            <label for="color-bg">Background</label>
+                            <div class="color-picker-wrapper">
+                                <input type="color" id="color-bg" value="#ffffff">
+                                <span class="color-value">#FFFFFF</span>
+                            </div>
+                        </div>
+                        <div class="control-group color-group">
+                            <label for="color-qr">QR Code</label>
+                            <div class="color-picker-wrapper">
+                                <input type="color" id="color-qr" value="#000000">
+                                <span class="color-value">#000000</span>
+                            </div>
+                        </div>
+                        <div class="control-group color-group">
+                            <label for="color-corner">Corner Squares</label>
+                            <div class="color-picker-wrapper">
+                                <input type="color" id="color-corner" value="#000000">
+                                <span class="color-value">#000000</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div id="error-message" class="error-message hidden"></div>
+            </aside>
+
+            <!-- Right Side: Preview -->
+            <section class="preview glass-panel">
+                <div class="preview-header">
+                    <h2>Preview</h2>
+                    <span id="stats" class="stats">Loading...</span>
+                </div>
+                
+                <div class="qr-container" id="qr-container">
+                    <!-- QR Code Canvas/SVG will be rendered here -->
+                </div>
+
+                <button id="download-btn" class="btn primary-btn">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                    Download QR Code
+                </button>
+            </section>
+        </div>
+    </main>
+
+    <!-- App Logic -->
+    <script src="qrcodegen-v1.8.0-es6.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
